@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F4F1FB">
+  <meta name="description" content="Sing for 15 seconds and get scored on pitch, control and range.">
+  <title>Vocal Score</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></symbol>
+    <symbol id="i-redo" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  </svg>
+
+  <main id="app">
+
+    <!-- Welcome -->
+    <section class="screen screen--welcome" data-screen="welcome">
+      <header class="brand"><span class="brand__mark" aria-hidden="true"></span>Vocal Score</header>
+      <div class="welcome__roll" aria-hidden="true">
+        <svg viewBox="0 0 360 200" preserveAspectRatio="none" class="hero-roll">
+          <g class="hero-roll__lanes"></g>
+          <path class="hero-roll__trace" d="M0 150 C 20 150 30 150 40 148 L 70 148 C 80 120 85 112 95 112 L 140 113 C 150 113 152 80 165 78 L 200 79 C 210 79 214 98 222 98 L 250 97 C 262 96 266 54 280 52 L 338 53"/>
+          <circle class="hero-roll__dot" cx="338" cy="53" r="6"/>
+        </svg>
+      </div>
+      <div class="welcome__copy">
+        <h1 class="display">How good is your voice, really?</h1>
+        <p class="lede">Sing for 15 seconds. Get scored on pitch, control and range, and find out your voice type.</p>
+      </div>
+      <div class="actions">
+        <button class="btn btn--primary" data-go="goal">Get my score <svg class="icon"><use href="#i-arrow"/></svg></button>
+        <p class="fine">Takes about 2 minutes. No account needed.</p>
+      </div>
+    </section>
+
+    <!-- Quiz: goal -->
+    <section class="screen" data-screen="goal" hidden>
+      <div class="topbar"><button class="icon-btn" data-go="welcome" aria-label="Back"><svg class="icon"><use href="#i-back"/></svg></button><div class="steps" aria-label="Step 1 of 3"><i class="on"></i><i></i><i></i></div></div>
+      <h2 class="title">What do you want from your voice?</h2>
+      <div class="choices" data-field="goal" role="radiogroup" aria-label="Goal">
+        <button class="choice" role="radio" aria-checked="false" data-value="high">Hit higher notes</button>
+        <button class="choice" role="radio" aria-checked="false" data-value="tune">Sing in tune</button>
+        <button class="choice" role="radio" aria-checked="false" data-value="type">Find my voice type</button>
+        <button class="choice" role="radio" aria-checked="false" data-value="video">Sound good on video</button>
+      </div>
+    </section>
+
+    <!-- Quiz: level -->
+    <section class="screen" data-screen="level" hidden>
+      <div class="topbar"><button class="icon-btn" data-go="goal" aria-label="Back"><svg class="icon"><use href="#i-back"/></svg></button><div class="steps" aria-label="Step 2 of 3"><i class="on"></i><i class="on"></i><i></i></div></div>
+      <h2 class="title">How much do you sing?</h2>
+      <div class="choices" data-field="level" role="radiogroup" aria-label="Singing experience">
+        <button class="choice" role="radio" aria-checked="false" data-value="shower">Mostly in the shower</button>
+        <button class="choice" role="radio" aria-checked="false" data-value="group">In a choir or band</button>
+        <button class="choice" role="radio" aria-checked="false" data-value="lessons">I've had lessons</button>
+        <button class="choice" role="radio" aria-checked="false" data-value="perform">I perform</button>
+      </div>
+    </section>
+
+    <!-- Mic explainer -->
+    <section class="screen" data-screen="mic" hidden>
+      <div class="topbar"><button class="icon-btn" data-go="level" aria-label="Back"><svg class="icon"><use href="#i-back"/></svg></button><div class="steps" aria-label="Step 3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+      <h2 class="title">Sing anything you know by heart</h2>
+      <ul class="tips">
+        <li><strong>A chorus is perfect.</strong> Something you'd sing in the car.</li>
+        <li><strong>Hold a few notes</strong> for at least half a second each.</li>
+        <li><strong>A quiet room helps.</strong> Turn off music playing nearby.</li>
+      </ul>
+      <p class="fine">Your voice is analysed on this device and never uploaded.</p>
+      <div class="actions">
+        <button class="btn btn--primary" data-action="allow-mic"><svg class="icon"><use href="#i-mic"/></svg> Allow microphone</button>
+        <label class="btn btn--quiet">
+          <svg class="icon"><use href="#i-upload"/></svg> Use a recording instead
+          <input type="file" accept="audio/*" class="visually-hidden" data-action="upload">
+        </label>
+        <p class="error" data-slot="mic-error" role="alert" hidden></p>
+      </div>
+    </section>
+
+    <!-- Record -->
+    <section class="screen screen--record" data-screen="record" hidden>
+      <div class="topbar">
+        <span class="brand brand--small"><span class="brand__mark" aria-hidden="true"></span>Vocal Score</span>
+        <span class="chip" data-slot="best" hidden></span>
+      </div>
+      <div class="stage">
+        <div class="readout" aria-live="off">
+          <span class="readout__note" data-slot="note">–</span>
+          <div class="tuner" aria-hidden="true"><span class="tuner__mark"></span><span class="tuner__needle" data-slot="needle"></span></div>
+          <span class="readout__cents" data-slot="cents">Sing to see your pitch</span>
+        </div>
+        <canvas class="roll" data-slot="roll" aria-label="Live pitch trace of your voice"></canvas>
+      </div>
+      <div class="record-controls">
+        <p class="record-hint" data-slot="hint" aria-live="polite">Tap to start. You'll get 15 seconds.</p>
+        <button class="rec" data-action="record" aria-label="Start recording">
+          <svg class="rec__ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" class="rec__track"/><circle cx="50" cy="50" r="46" class="rec__progress" data-slot="ring"/></svg>
+          <span class="rec__core"><svg class="icon icon--lg"><use href="#i-mic" data-slot="rec-icon"/></svg></span>
+        </button>
+        <span class="timer" data-slot="timer">0:15</span>
+        <p class="error" data-slot="record-error" role="alert" hidden></p>
+      </div>
+    </section>
+
+    <!-- Analysing -->
+    <section class="screen screen--center" data-screen="analysing" hidden>
+      <div class="analysing">
+        <h2 class="title">Scoring your take</h2>
+        <ol class="checklist" data-slot="checklist">
+          <li>Finding every note you held</li>
+          <li>Measuring how close each one landed</li>
+          <li>Mapping your range</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Results -->
+    <section class="screen screen--results" data-screen="results" hidden>
+      <div class="topbar">
+        <span class="brand brand--small"><span class="brand__mark" aria-hidden="true"></span>Vocal Score</span>
+      </div>
+      <div class="results">
+        <div class="scorecard">
+          <p class="eyebrow">Your vocal score</p>
+          <p class="score"><span data-slot="score">0</span><small>/100</small></p>
+          <p class="verdict" data-slot="verdict"></p>
+          <dl class="facts">
+            <div><dt>Voice type</dt><dd data-slot="voice-type"></dd></div>
+            <div><dt>Range sung</dt><dd data-slot="range-names"></dd></div>
+            <div><dt>Longest</dt><dd data-slot="longest"></dd></div>
+          </dl>
+          <canvas class="mini-roll" data-slot="mini-roll" aria-hidden="true"></canvas>
+          <div class="actions actions--row">
+            <button class="btn btn--primary" data-action="share"><svg class="icon"><use href="#i-share"/></svg> Share my card</button>
+            <button class="btn btn--quiet" data-action="again"><svg class="icon"><use href="#i-redo"/></svg> Sing again</button>
+          </div>
+        </div>
+
+        <div class="breakdown">
+          <h2 class="section-title">What we heard</h2>
+          <div class="metric" data-metric="accuracy">
+            <div class="metric__head"><h3>Pitch accuracy</h3><span class="metric__score" data-slot="accuracy-score"></span></div>
+            <div class="bar"><span data-slot="accuracy-bar"></span></div>
+            <p data-slot="accuracy-text"></p>
+          </div>
+          <div class="metric" data-metric="stability">
+            <div class="metric__head"><h3>Control</h3><span class="metric__score" data-slot="stability-score"></span></div>
+            <div class="bar"><span data-slot="stability-bar"></span></div>
+            <p data-slot="stability-text"></p>
+          </div>
+          <div class="metric" data-metric="range">
+            <div class="metric__head"><h3>Range used</h3><span class="metric__score" data-slot="range-score"></span></div>
+            <div class="bar"><span data-slot="range-bar"></span></div>
+            <p data-slot="range-text"></p>
+          </div>
+
+          <div class="plan-teaser">
+            <p class="eyebrow">Your 7-day plan</p>
+            <h3 data-slot="plan-headline"></h3>
+            <p data-slot="plan-sub"></p>
+            <button class="btn btn--ink" data-action="open-plan">See my plan</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Plan -->
+    <section class="screen" data-screen="plan" hidden>
+      <div class="topbar"><button class="icon-btn" data-go="results" aria-label="Back to results"><svg class="icon"><use href="#i-back"/></svg></button><span class="topbar__title">Your 7-day plan</span></div>
+      <p class="lede" data-slot="plan-intro"></p>
+      <ol class="days" data-slot="days"></ol>
+    </section>
+
+    <!-- Paywall -->
+    <dialog class="paywall" data-slot="paywall" aria-labelledby="paywall-title">
+      <form method="dialog" class="paywall__inner">
+        <button class="icon-btn paywall__close" value="close" aria-label="Close"><svg class="icon"><use href="#i-x"/></svg></button>
+        <p class="eyebrow">Vocal Score Pro</p>
+        <h2 id="paywall-title" class="title">Train the voice you just heard</h2>
+        <ul class="perks">
+          <li><svg class="icon"><use href="#i-check"/></svg> A new 7-day plan built from your weakest skill</li>
+          <li><svg class="icon"><use href="#i-check"/></svg> Unlimited takes and full note-by-note feedback</li>
+          <li><svg class="icon"><use href="#i-check"/></svg> Weekly re-test to track your score</li>
+        </ul>
+        <fieldset class="plans">
+          <legend class="visually-hidden">Choose a plan</legend>
+          <label class="plan-option">
+            <input type="radio" name="plan" value="year" checked>
+            <span class="plan-option__body"><strong>Yearly</strong><span>$39.99 a year, about $0.77 a week</span></span>
+            <span class="tag">Save 89%</span>
+          </label>
+          <label class="plan-option">
+            <input type="radio" name="plan" value="week">
+            <span class="plan-option__body"><strong>Weekly</strong><span>$6.99 a week</span></span>
+          </label>
+        </fieldset>
+        <button class="btn btn--primary" value="buy" data-action="buy">Start 3-day free trial</button>
+        <p class="fine">Free for 3 days, then the plan you picked. Cancel any time before the trial ends.</p>
+      </form>
+    </dialog>
+
+    <div class="toast" data-slot="toast" role="status" hidden></div>
+  </main>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
