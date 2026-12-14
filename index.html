@@ -23,6 +23,10 @@
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
     <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-practice" viewBox="0 0 24 24"><path d="M3 12h3l3-8 4 16 3-8h5"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-7"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 22c4 0 7-2.7 7-7 0-3.5-2.2-5.8-4-8-.4 2-1.4 3.3-3 4 0-3-1.5-6-4-9 .3 3.6-1 5.6-2.4 7.4C4.4 11 4 12.6 4 15c0 4.3 3.6 7 8 7z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></symbol>
   </svg>
 
   <main id="app">
@@ -92,7 +96,7 @@
     </section>
 
     <!-- Record -->
-    <section class="screen screen--record" data-screen="record" hidden>
+    <section class="screen screen--record screen--tabbed" data-screen="record" hidden>
       <div class="topbar">
         <span class="brand brand--small"><span class="brand__mark" aria-hidden="true"></span>Vocal Score</span>
         <span class="chip" data-slot="best" hidden></span>
@@ -129,7 +133,7 @@
     </section>
 
     <!-- Results -->
-    <section class="screen screen--results" data-screen="results" hidden>
+    <section class="screen screen--results screen--tabbed" data-screen="results" hidden>
       <div class="topbar">
         <span class="brand brand--small"><span class="brand__mark" aria-hidden="true"></span>Vocal Score</span>
       </div>
@@ -174,13 +178,87 @@
             <p data-slot="plan-sub"></p>
             <button class="btn btn--ink" data-action="open-plan">See my plan</button>
           </div>
+          <aside class="ad-banner" data-ad-banner aria-label="Advertisement"></aside>
         </div>
+      </div>
+    </section>
+
+    <!-- Practice -->
+    <section class="screen screen--tabbed" data-screen="practice" hidden>
+      <div class="topbar">
+        <span class="brand brand--small"><span class="brand__mark" aria-hidden="true"></span>Vocal Score</span>
+        <span class="chip chip--streak" data-slot="streak-chip"><svg class="icon icon--sm"><use href="#i-flame"/></svg><span data-slot="streak-text"></span></span>
+      </div>
+      <div class="practice-head">
+        <h2 class="title">Today's practice</h2>
+        <p class="lede" data-slot="practice-intro"></p>
+      </div>
+      <ol class="week" data-slot="week" aria-label="Practice in the last 7 days"></ol>
+      <ol class="drill-list" data-slot="drill-list"></ol>
+      <button class="btn btn--quiet" data-action="open-week-plan" hidden>See your 7-day plan</button>
+    </section>
+
+    <!-- Drill -->
+    <section class="screen screen--record" data-screen="drill" hidden>
+      <div class="topbar">
+        <button class="icon-btn" data-go="practice" aria-label="Back to today's practice"><svg class="icon"><use href="#i-back"/></svg></button>
+        <span class="topbar__title" data-slot="drill-count"></span>
+      </div>
+      <div class="stage">
+        <div class="drill-head">
+          <h2 class="title" data-slot="drill-name"></h2>
+          <p class="fine" data-slot="drill-how"></p>
+        </div>
+        <canvas class="roll" data-slot="drill-roll" aria-label="Target notes and your pitch"></canvas>
+      </div>
+      <div class="record-controls">
+        <p class="record-hint" data-slot="drill-status" aria-live="polite"></p>
+        <button class="btn btn--primary btn--wide" data-action="start-drill"><svg class="icon"><use href="#i-play"/></svg> Start drill</button>
+        <div class="drill-result" data-slot="drill-result" hidden>
+          <p class="drill-result__score"><span data-slot="drill-score"></span><small>/100</small></p>
+          <p class="drill-result__tip" data-slot="drill-tip"></p>
+          <div class="actions actions--row">
+            <button class="btn btn--primary" data-action="next-drill"></button>
+            <button class="btn btn--quiet" data-action="retry-drill"><svg class="icon"><use href="#i-redo"/></svg> Try again</button>
+          </div>
+        </div>
+        <p class="error" data-slot="drill-error" role="alert" hidden></p>
+      </div>
+    </section>
+
+    <!-- Progress -->
+    <section class="screen screen--tabbed" data-screen="progress" hidden>
+      <div class="topbar">
+        <span class="brand brand--small"><span class="brand__mark" aria-hidden="true"></span>Vocal Score</span>
+      </div>
+      <h2 class="title">Your progress</h2>
+      <div class="progress-empty" data-slot="progress-empty" hidden>
+        <p class="lede">Your scores will chart here. Do your first take to start.</p>
+        <button class="btn btn--primary" data-tab="record"><svg class="icon"><use href="#i-mic"/></svg> Get my score</button>
+      </div>
+      <div class="progress" data-slot="progress-body">
+        <div class="delta">
+          <p class="delta__num" data-slot="delta"></p>
+          <p class="delta__label" data-slot="delta-label"></p>
+        </div>
+        <figure class="chart">
+          <svg data-slot="chart" role="img" aria-label="Score after each take"></svg>
+          <figcaption class="fine">Score after each take</figcaption>
+        </figure>
+        <dl class="facts facts--4">
+          <div><dt>Best</dt><dd data-slot="p-best"></dd></div>
+          <div><dt>Takes</dt><dd data-slot="p-takes"></dd></div>
+          <div><dt>Range</dt><dd data-slot="p-range"></dd></div>
+          <div><dt>Drills</dt><dd data-slot="p-drills"></dd></div>
+        </dl>
+        <button class="btn btn--ink" data-tab="record"><svg class="icon"><use href="#i-redo"/></svg> Re-test my score</button>
+        <aside class="ad-banner" data-ad-banner aria-label="Advertisement"></aside>
       </div>
     </section>
 
     <!-- Plan -->
     <section class="screen" data-screen="plan" hidden>
-      <div class="topbar"><button class="icon-btn" data-go="results" aria-label="Back to results"><svg class="icon"><use href="#i-back"/></svg></button><span class="topbar__title">Your 7-day plan</span></div>
+      <div class="topbar"><button class="icon-btn" data-go="practice" aria-label="Back to today's practice"><svg class="icon"><use href="#i-back"/></svg></button><span class="topbar__title">Your 7-day plan</span></div>
       <p class="lede" data-slot="plan-intro"></p>
       <ol class="days" data-slot="days"></ol>
     </section>
@@ -192,9 +270,9 @@
         <p class="eyebrow">Vocal Score Pro</p>
         <h2 id="paywall-title" class="title">Train the voice you just heard</h2>
         <ul class="perks">
-          <li><svg class="icon"><use href="#i-check"/></svg> A new 7-day plan built from your weakest skill</li>
-          <li><svg class="icon"><use href="#i-check"/></svg> Unlimited takes and full note-by-note feedback</li>
-          <li><svg class="icon"><use href="#i-check"/></svg> Weekly re-test to track your score</li>
+          <li><svg class="icon"><use href="#i-check"/></svg> All three daily drills, every day</li>
+          <li><svg class="icon"><use href="#i-check"/></svg> No ads, ever</li>
+          <li><svg class="icon"><use href="#i-check"/></svg> Your full 7-day training plan</li>
         </ul>
         <fieldset class="plans">
           <legend class="visually-hidden">Choose a plan</legend>
@@ -212,6 +290,36 @@
         <p class="fine">Free for 3 days, then the plan you picked. Cancel any time before the trial ends.</p>
       </form>
     </dialog>
+
+    <!-- Remove ads (one-time) -->
+    <dialog class="paywall" data-slot="remove-ads" aria-labelledby="remove-ads-title">
+      <form method="dialog" class="paywall__inner">
+        <button class="icon-btn paywall__close" value="close" aria-label="Close"><svg class="icon"><use href="#i-x"/></svg></button>
+        <p class="eyebrow">One-time purchase</p>
+        <h2 id="remove-ads-title" class="title">Sing without ads</h2>
+        <p class="lede">Pay once and the ads are gone for good. Scoring, drills and progress stay exactly as they are.</p>
+        <button class="btn btn--primary" value="buy">Remove ads for $4.99</button>
+        <button class="btn btn--quiet" value="pro">Or go Pro: no ads, plus every drill</button>
+      </form>
+    </dialog>
+
+    <!-- Full-screen ad -->
+    <dialog class="ad" data-slot="ad" aria-label="Advertisement">
+      <div class="ad__inner">
+        <p class="ad__label">Advertisement</p>
+        <div class="ad__creative" data-slot="ad-creative"></div>
+        <div class="ad__bar">
+          <button class="btn btn--quiet" data-action="ad-remove">Remove ads</button>
+          <button class="btn btn--ink" data-slot="ad-close" disabled></button>
+        </div>
+      </div>
+    </dialog>
+
+    <nav class="tabbar" data-slot="tabbar" aria-label="Main" hidden>
+      <button data-tab="record"><svg class="icon"><use href="#i-mic"/></svg><span>Score</span></button>
+      <button data-tab="practice"><svg class="icon"><use href="#i-practice"/></svg><span>Practice</span></button>
+      <button data-tab="progress"><svg class="icon"><use href="#i-chart"/></svg><span>Progress</span></button>
+    </nav>
 
     <div class="toast" data-slot="toast" role="status" hidden></div>
   </main>

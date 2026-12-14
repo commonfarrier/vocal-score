@@ -15,10 +15,26 @@ Open http://localhost:5178. The microphone only works on `localhost` or over HTT
 - `?demo=1` swaps the microphone for a synthetic singer, which is handy for demos and testing.
 - "Use a recording instead" scores a voice memo (first 30 seconds).
 
+## Daily practice and progress
+
+- **Practice tab:** three drills a day, fitted to the range of your last take, with the weakest skill first. Target bars scroll towards a line and fill teal when you hit them. Drills are scored per note (within 50 cents counts as a hit). Streak and 7-day strip included.
+- **Progress tab:** change since your first take, a score chart, best score, range and drill count.
+
+## How it makes money
+
+| Who | What they get | Where |
+|---|---|---|
+| Free users | Full-screen ad after every 3rd recording (never during singing, never before the first result) and a banner on results and progress | `js/ads.js` (`AD_EVERY`) |
+| Free users who want more | Watch a 15-second rewarded ad to unlock drill 2 or 3 for the day | Practice tab |
+| Remove ads | $4.99 one-time | Any "Remove ads" button |
+| Pro | $6.99 a week or $39.99 a year: every drill, no ads, 7-day plan | Paywall |
+
+The ads are clearly labelled placeholders. Replace the `placeholder` provider in `js/ads.js` with a real network: AdSense / Ad Placement API on the web, or AdMob once the app is wrapped for the stores. Payments are mocked, and unlock on the device only.
+
 ## Tests
 
 ```
-node --test tests/score.test.mjs
+node --test tests/*.test.mjs
 ```
 
 ## How the score works
